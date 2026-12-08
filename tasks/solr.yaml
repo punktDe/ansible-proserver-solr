@@ -98,9 +98,7 @@
     name: solr
     state: stopped
     enabled: no
-  notify:
-    - Start Solr
-    - Restart Solr
+  notify: Start Solr
 
 - name: Install Solr service
   ansible.builtin.template:
@@ -109,9 +107,8 @@
     owner: root
     group: wheel
     mode: "0755"
-  notify:
-    - Start Solr
-    - Restart Solr
+  # supervisorctl update restarts Solr on a changed program config
+  notify: Start Solr
 
 - name: Reload supervisord configuration
   changed_when: no

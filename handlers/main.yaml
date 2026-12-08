@@ -1,12 +1,16 @@
 ---
+# Only a start that actually happens here comes after all changes of the run.
+# If Solr was already running, e.g. started by "Reload supervisord
+# configuration" or another role's supervisorctl update, "Restart Solr" must
+# still run to load the new cores and config.
 - name: Start Solr
-  changed_when: yes
   ansible.builtin.shell:
     cmd: |
       set -e -u -o pipefail
       supervisorctl update solr
       supervisorctl start solr
   register: solr_service_result
+  changed_when: "'solr: started' in solr_service_result.stdout_lines"
 
 - name: Restart Solr
   changed_when: yes
